@@ -190,8 +190,8 @@ def set_helix_torsions(job):
 
     # Allow build parameters to override transfer behaviour; fall back to standalone defaults
     helix_opts = job.doc["build_parameters"].get("helix_transfer", {})
-    template_residue_index = helix_opts.get("template_residue_index", 2)
-    window_size = helix_opts.get("window_size", 2)
+    template_residue_index = helix_opts.get("template_residue_index", 1)
+    window_size = helix_opts.get("window_size", 3)
     verbose = helix_opts.get("verbose", False)
     fit_angles = helix_opts.get("fit_angles", False)
     fit_impropers = helix_opts.get("fit_impropers", False)

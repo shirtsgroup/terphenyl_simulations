@@ -236,7 +236,7 @@ class SystemBuilderOpenFF:
     def write_gro(self):
         self.gro_file = self.filename + ".gro"
         gmx = GromacsWrapper()
-        gmx.edit_conf(f = self.filename + ".pdb", o = self.filename + ".gro")
+        gmx.edit_conf(f = self.filename + ".pdb", o = self.filename + ".gro", box = self.build_params["system"]["box_size"])
         self.topology_manager.add_structure(
             self.gro_file, self.build_file, label = self.label
         )

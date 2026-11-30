@@ -36,10 +36,12 @@ class GromacsWrapper(MDEngineWrapper):
             self.mpi = True
             self.gmx = "mpirun -np 1 " + self.gmx
 
-    def center_configuration(self, gro_file, out_file):
-        editconf_call = (
+    def center_configuration(self, gro_file, out_file, box_size = None):
+        editconf_call = \
             self.gmx + " editconf -f " + gro_file + " -c yes" + " -o " + out_file
-        )
+        if not box_size is None:
+            editconf_call += " -box " + str(box_size)
+        
         process = subprocess.Popen(editconf_call.split(" "))
         process.wait()
 
