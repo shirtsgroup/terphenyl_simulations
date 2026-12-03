@@ -31,6 +31,7 @@ dependencies:
   - openff-units
   - cachetools
   - xmltodict
+  - hdbscan
   - openff-toolkit
   - openff-bespokefit
   - openff-interchange
