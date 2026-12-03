@@ -42,4 +42,5 @@ dependencies:
   - qcportal
   - natsort
   - mbuild
+  - hdbscan
 # prefix: /home/lenny/miniforge3/envs/ts_env

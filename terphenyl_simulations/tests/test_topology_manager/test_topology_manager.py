@@ -95,14 +95,13 @@ class TestTopologyManager(unittest.TestCase):
         mock_pickle_dump.assert_called()
         mock_yaml_load.assert_called()
 
-    @patch("glob.glob", return_value=["test_file.pdb"])
     @patch(
         "terphenyl_simulations.build.TopologyManager.get_entry_dir_id",
         return_value="mock_dir_id",
     )
     @patch("shutil.copy")
     def test_check_file_type(
-        self, mock_copy, mock_get_entry_dir_id, mock_glob
+        self, mock_copy, mock_get_entry_dir_id
     ):
         # Test checking file type in directory
         tm = TopologyManager(topology_dir="test_dir", topology_object="test.pkl")
@@ -110,7 +109,7 @@ class TestTopologyManager(unittest.TestCase):
         result = tm.check_file_type("mock_build.yaml", "label", "pdb")
         mock_get_entry_dir_id.assert_called_with("mock_build.yaml")
         mock_copy.assert_called_once()
-        self.assertTrue(result)
+        self.assertTrue(os.path.isdir(os.path.join('test_dir', 'mock_dir_id', 'label')))
 
     @patch(
         "terphenyl_simulations.build.TopologyManager.get_entry_dir_id",
